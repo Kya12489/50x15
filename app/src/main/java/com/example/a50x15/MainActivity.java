@@ -1,6 +1,8 @@
 package com.example.a50x15;
 
 import android.annotation.SuppressLint;
+import android.content.DialogInterface;
+import android.content.res.XmlResourceParser;
 import android.graphics.drawable.Drawable;
 import android.media.metrics.Event;
 import android.os.Bundle;
@@ -13,26 +15,35 @@ import android.widget.TextView;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Objects;
+import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
-    protected ArrayList<Question> questionList = new ArrayList<Question>();
+    protected Question currentQuestion = null;
+    protected List<Question> questions;
 
     //50:50 = 1
     //phone = 2
     //audiance = 4
     protected int joker_used = 0;
+    protected int numQuestions = 0;
 
     protected Button reponse1Btn,reponse2Btn,reponse3Btn,reponse4Btn;
     protected ImageButton jokerAudienceBtn,jokerPhoneBtn,joker50Btn;
@@ -40,10 +51,43 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * Genere une liste de question et l'implement dans questionList
-     * @param nbQuestion nombre de question a mettre dans la liste
+     * @param documentId nombre de question a mettre dans la liste
      */
-    protected void generateListOfQuestion(int nbQuestion){
+    protected List<Question> parseIntoQuestionList(int documentId){
+        List<Question> toReturn = new ArrayList<Question>();
+        Question currentElement = null;
 
+        try (XmlResourceParser xmlParser = getResources().getXml(documentId)) {
+            int eventType = xmlParser.getEventType();
+            String tagName = xmlParser.getName();
+            while (eventType != XmlPullParser.END_DOCUMENT) {
+                tagName = xmlParser.getName();
+
+                if (eventType == XmlPullParser.START_TAG){
+                    if(Objects.equals(tagName, "question")){
+                        currentElement = new Question();
+                    } else if (Objects.equals(tagName, "text") && currentElement != null) {
+                        currentElement.setText(xmlParser.nextText());
+
+                    } else if (Objects.equals(tagName, "option") && currentElement != null) {
+                        String optionPosition = xmlParser.getAttributeValue(null,"number");
+                        String optionCorrect = xmlParser.getAttributeValue(null,"correct");
+                        String optionText = xmlParser.nextText();
+
+                        currentElement.addOption(optionText,Integer.parseInt(optionPosition),Boolean.parseBoolean(optionCorrect));
+                    }
+                }else if(Objects.equals(tagName,"question")&& eventType == XmlPullParser.END_TAG){
+                    toReturn.add(currentElement);
+                    currentElement = null;
+                }
+
+                eventType = xmlParser.next();
+            }
+        } catch (XmlPullParserException | IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return toReturn;
     }
 
     /**
@@ -111,6 +155,102 @@ public class MainActivity extends AppCompatActivity {
         disableButton(btn);
     }
 
+    protected void update(Question question){
+        questionTw.setText(question.getText());
+
+        reponse1Btn.setText(question.getOption(0));
+        reponse2Btn.setText(question.getOption(1));
+        reponse3Btn.setText(question.getOption(2));
+        reponse4Btn.setText(question.getOption(3));
+    }
+
+    protected void startGame(){
+        numQuestions = 0;
+        questions = parseIntoQuestionList(R.xml.questions);
+        if (questions.isEmpty()) {
+            return;
+        }
+
+        questions.remove(nextQuestion(questions));
+    }
+
+    protected AlertDialog loadingQuestion(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder
+                .setTitle("The answer was correct")
+                .setMessage("Loading the question n°"+numQuestions);
+
+        return builder.create();
+    }
+    protected  void win(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder
+                .setTitle("You Won 50 Millions of euros")
+                .setMessage("Choose your option")
+                .setNegativeButton("Exit", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        finishAffinity();
+                        System.exit(0);
+                    }
+                })
+                .setPositiveButton("Try again", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        startGame();
+                    }
+                });
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+    protected void lost(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder
+                .setTitle("You Lost the question n°"+numQuestions)
+                .setMessage("Choose your option")
+                .setNegativeButton("Exit", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        finishAffinity();
+                        System.exit(0);
+                    }
+                })
+                .setPositiveButton("Try again", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        startGame();
+                    }
+                });
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+
+    protected  void answerBtnPressed(int position){
+        Log.d("correct ?",String.valueOf(currentQuestion.isCorrect(position)));
+        if(numQuestions>=15 && currentQuestion.isCorrect(position)){
+            win();
+        }else {
+            if (currentQuestion.isCorrect(position)){
+                AlertDialog loading =loadingQuestion();
+                loading.show();
+                nextQuestion(questions);
+                loading.cancel();
+            }else {
+                lost();
+            }
+        }
+    }
+
+    protected int nextQuestion(List<Question> questionsList){
+
+        int randomQuestions = (int) (Math.random() * questionsList.size());
+
+        currentQuestion = questionsList.get(randomQuestions);
+        numQuestions++;
+        update(currentQuestion);
+
+        return randomQuestions;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -123,6 +263,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        questionTw = findViewById(R.id.question_tw);
         jokerAudienceBtn = findViewById(R.id.joker_audience_btn);
         jokerPhoneBtn = findViewById(R.id.joker_phone_btn);
         joker50Btn = findViewById(R.id.joker_50_btn);
@@ -130,6 +271,34 @@ public class MainActivity extends AppCompatActivity {
         reponse2Btn = findViewById(R.id.reponse2_btn);
         reponse3Btn = findViewById(R.id.reponse3_btn);
         reponse4Btn = findViewById(R.id.reponse4_btn);
+
+        reponse1Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                answerBtnPressed(1);
+            }
+        });
+
+        reponse2Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                answerBtnPressed(2);
+            }
+        });
+
+        reponse3Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                answerBtnPressed(3);
+            }
+        });
+
+        reponse4Btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                answerBtnPressed(4);
+            }
+        });
 
         joker50Btn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -157,6 +326,8 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
+        startGame();
     }
 
 
