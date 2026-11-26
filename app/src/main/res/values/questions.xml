@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <questions>
+        <question>
+            <text>Who wrote the play "Romeo and Juliet"?</text>
+            <option number="0" correct="false">Charles Dickens</option>
+            <option number="1" correct="true">William Shakespeare</option>
+            <option number="2" correct="false">Jane Austen</option>
+            <option number="3" correct="false">Mark Twain</option>
+        </question>
+
+        <question>
+            <text>Which of the following was the first country to grant women the right to vote?</text>
+            <option number="0" correct="false">United States</option>
+            <option number="1" correct="true">New Zealand</option>
+            <option number="2" correct="false">United Kingdom</option>
+            <option number="3" correct="false">Canada</option>
+        </question>
+
+        <question>
+            <text>What is the longest river in the world?</text>
+            <option number="0" correct="false">Amazon River</option>
+            <option number="1" correct="true">Nile River</option>
+            <option number="2" correct="false">Yangtze River</option>
+            <option number="3" correct="false">Mississippi River</option>
+        </question>
+
+        <question>
+            <text>In which year did the Titanic sink?</text>
+            <option number="0" correct="false">1905</option>
+            <option number="1" correct="true">1912</option>
+            <option number="2" correct="false">1920</option>
+            <option number="3" correct="false">1898</option>
+        </question>
+
+        <question>
+            <text>Who developed the theory of general relativity?</text>
+            <option number="0" correct="false">Isaac Newton</option>
+            <option number="1" correct="true">Albert Einstein</option>
+            <option number="2" correct="false">Galileo Galilei</option>
+            <option number="3" correct="false">Stephen Hawking</option>
+        </question>
+
+        <question>
+            <text>What is the smallest country in the world?</text>
+            <option number="0" correct="true">Vatican City</option>
+            <option number="1" correct="false">Monaco</option>
+            <option number="2" correct="false">San Marino</option>
+            <option number="3" correct="false">Liechtenstein</option>
+        </question>
+
+        <question>
+            <text>What is the largest desert in the world?</text>
+            <option number="0" correct="false">Kalahari Desert</option>
+            <option number="1" correct="false">Sonoran Desert</option>
+            <option number="2" correct="true">Sahara Desert</option>
+            <option number="3" correct="false">Gobi Desert</option>
+        </question>
+
+        <question>
+            <text>What type of animal is the largest living creature on Earth?</text>
+            <option number="0" correct="false">Elephant</option>
+            <option number="1" correct="false">Shark</option>
+            <option number="2" correct="true">Blue Whale</option>
+            <option number="3" correct="false">Giraffe</option>
+        </question>
+
+        <question>
+            <text>What is the longest-running television show in the United States?</text>
+            <option number="0" correct="false">The Simpsons</option>
+            <option number="1" correct="false">Friends</option>
+            <option number="2" correct="true">The Tonight Show</option>
+            <option number="3" correct="false">Saturday Night Live</option>
+        </question>
+
+        <question>
+            <text>What element does 'H' represent on the periodic table?</text>
+            <option number="0" correct="true">Hydrogen</option>
+            <option number="1" correct="false">Helium</option>
+            <option number="2" correct="false">Hassium</option>
+            <option number="3" correct="false">Holmium</option>
+        </question>
+
+        <question>
+            <text>What is the largest island in the world?</text>
+            <option number="0" correct="false">Australia</option>
+            <option number="1" correct="true">Greenland</option>
+            <option number="2" correct="false">New Guinea</option>
+            <option number="3" correct="false">Borneo</option>
+        </question>
+
+        <question>
+            <text>Who painted the Mona Lisa?</text>
+            <option number="0" correct="true">Leonardo da Vinci</option>
+            <option number="1" correct="false">Pablo Picasso</option>
+            <option number="2" correct="false">Vincent van Gogh</option>
+            <option number="3" correct="false">Claude Monet</option>
+        </question>
+
+        <question>
+            <text>What is the largest planet in our solar system?</text>
+            <option number="0" correct="false">Earth</option>
+            <option number="1" correct="false">Saturn</option>
+            <option number="2" correct="true">Jupiter</option>
+            <option number="3" correct="false">Mars</option>
+        </question>
+
+        <question>
+            <text>What is the official language of Brazil?</text>
+            <option number="0" correct="true">Portuguese</option>
+            <option number="1" correct="false">Spanish</option>
+            <option number="2" correct="false">English</option>
+            <option number="3" correct="false">French</option>
+        </question>
+
+        <question>
+            <text>Who is known as the "Father of Computers"?</text>
+            <option number="0" correct="false">Julio Iglesias</option>
+            <option number="1" correct="false">Alan Turing</option>
+            <option number="2" correct="true">Charles Babbage</option>
+            <option number="3" correct="false">Bill Gates</option>
+        </question>
+
+        <question>
+            <text>In which country was the famous physicist Albert Einstein born?</text>
+            <option number="0" correct="false">United States</option>
+            <option number="1" correct="true">Germany</option>
+            <option number="2" correct="false">Austria</option>
+            <option number="3" correct="false">Switzerland</option>
+        </question>
+
+        <question>
+            <text>Which continent is known as the "Dark Continent"?</text>
+            <option number="0" correct="false">Asia</option>
+            <option number="1" correct="true">Africa</option>
+            <option number="2" correct="false">Australia</option>
+            <option number="3" correct="false">Europe</option>
+        </question>
+
+        <question>
+            <text>What is the main ingredient in guacamole?</text>
+            <option number="0" correct="false">Tomato</option>
+            <option number="1" correct="true">Avocado</option>
+            <option number="2" correct="false">Lemon</option>
+            <option number="3" correct="false">Cilantro</option>
+        </question>
+
+        <question>
+            <text>What is the largest ocean on Earth?</text>
+            <option number="0" correct="false">Atlantic Ocean</option>
+            <option number="1" correct="false">Indian Ocean</option>
+            <option number="2" correct="true">Pacific Ocean</option>
+            <option number="3" correct="false">Arctic Ocean</option>
+        </question>
+
+        <question>
+            <text>Who was the first woman to fly solo across the Atlantic Ocean?</text>
+            <option number="0" correct="false">Jeanne d'Arc</option>
+            <option number="1" correct="true">Amelia Earhart</option>
+            <option number="2" correct="false">Harriet Quimby</option>
+            <option number="3" correct="false">Bessie Coleman</option>
+        </question>
+
+        <question>
+            <text>Which famous ship sank after hitting an iceberg in 1912?</text>
+            <option number="0" correct="false">The Britannic</option>
+            <option number="1" correct="false">The Lusitania</option>
+            <option number="2" correct="true">The Titanic</option>
+            <option number="3" correct="false">The Queen Mary</option>
+        </question>
+
+        <question>
+            <text>What is the national flower of Japan?</text>
+            <option number="0" correct="true">Cherry Blossom</option>
+            <option number="1" correct="false">Rose</option>
+            <option number="2" correct="false">Tulip</option>
+            <option number="3" correct="false">Lotus</option>
+        </question>
+
+        <question>
+            <text>Which famous scientist developed the theory of evolution?</text>
+            <option number="0" correct="true">Charles Darwin</option>
+            <option number="1" correct="false">Isaac Newton</option>
+            <option number="2" correct="false">Galileo Galilei</option>
+            <option number="3" correct="false">Albert Einstein</option>
+        </question>
+
+        <question>
+            <text>What is the capital city of Canada?</text>
+            <option number="0" correct="false">Toronto</option>
+            <option number="1" correct="true">Ottawa</option>
+            <option number="2" correct="false">Vancouver</option>
+            <option number="3" correct="false">Montreal</option>
+        </question>
+
+        <question>
+            <text>Which animal is known for its ability to change color?</text>
+            <option number="0" correct="true">Chameleon</option>
+            <option number="1" correct="false">Octopus</option>
+            <option number="2" correct="false">Cuttlefish</option>
+            <option number="3" correct="false">Squid</option>
+        </question>
+
+        <question>
+            <text>What was the first man-made object to land on the moon?</text>
+            <option number="0" correct="true">Lunar Module</option>
+            <option number="1" correct="false">Sputnik 1</option>
+            <option number="2" correct="false">Apollo 11</option>
+            <option number="3" correct="false">Viking 1</option>
+        </question>
+
+        <question>
+            <text>Which company was the first to produce a car for the masses?</text>
+            <option number="0" correct="false">General Motors</option>
+            <option number="1" correct="true">Ford</option>
+            <option number="2" correct="false">Chrysler</option>
+            <option number="3" correct="false">Toyota</option>
+        </question>
+
+        <question>
+            <text>What is the hardest natural substance on Earth?</text>
+            <option number="0" correct="true">Diamond</option>
+            <option number="1" correct="false">Gold</option>
+            <option number="2" correct="false">Iron</option>
+            <option number="3" correct="false">Platinum</option>
+        </question>
+
+        <question>
+            <text>Who painted the ceiling of the Sistine Chapel?</text>
+            <option number="0" correct="true">Michelangelo</option>
+            <option number="1" correct="false">Leonardo da Vinci</option>
+            <option number="2" correct="false">Pablo Picasso</option>
+            <option number="3" correct="false">Vincent van Gogh</option>
+        </question>
+
+        <question>
+            <text>Which country is known as the "Land of the Pharaohs"?</text>
+            <option number="0" correct="false">Greece</option>
+            <option number="1" correct="false">Italy</option>
+            <option number="2" correct="true">Egypt</option>
+            <option number="3" correct="false">Turkey</option>
+        </question>
+
+        <question>
+            <text>What is the longest bone in the human body?</text>
+            <option number="0" correct="true">Femur</option>
+            <option number="1" correct="false">Tibia</option>
+            <option number="2" correct="false">Humerus</option>
+            <option number="3" correct="false">Fibula</option>
+        </question>
+
+        <question>
+            <text>What is the currency used in Japan?</text>
+            <option number="0" correct="false">Yuan</option>
+            <option number="1" correct="false">Won</option>
+            <option number="2" correct="true">Yen</option>
+            <option number="3" correct="false">Ringgit</option>
+        </question>
+
+        <question>
+            <text>Which bird is known for its colorful feathers and ability to mimic sounds?</text>
+            <option number="0" correct="false">Peacock</option>
+            <option number="1" correct="true">Parrot</option>
+            <option number="2" correct="false">Swan</option>
+            <option number="3" correct="false">Eagle</option>
+        </question>
+
+        <question>
+            <text>What is the tallest mountain in the world?</text>
+            <option number="0" correct="false">K2</option>
+            <option number="1" correct="true">Mount Everest</option>
+            <option number="2" correct="false">Kangchenjunga</option>
+            <option number="3" correct="false">Makalu</option>
+        </question>
+
+        <question>
+            <text>What is the main ingredient in traditional Japanese miso soup?</text>
+            <option number="0" correct="true">Miso paste</option>
+            <option number="1" correct="false">Soy sauce</option>
+            <option number="2" correct="false">Rice</option>
+            <option number="3" correct="false">Tofu</option>
+        </question>
+
+        <question>
+            <text>Which element has the atomic number 1?</text>
+            <option number="0" correct="true">Hydrogen</option>
+            <option number="1" correct="false">Helium</option>
+            <option number="2" correct="false">Oxygen</option>
+            <option number="3" correct="false">Carbon</option>
+        </question>
+
+        <question>
+            <text>What is the world's most populous country?</text>
+            <option number="0" correct="false">India</option>
+            <option number="1" correct="true">China</option>
+            <option number="2" correct="false">United States</option>
+            <option number="3" correct="false">Indonesia</option>
+        </question>
+
+        <question>
+            <text>Which sea is the saltiest in the world?</text>
+            <option number="0" correct="false">Mediterranean Sea</option>
+            <option number="1" correct="true">Dead Sea</option>
+            <option number="2" correct="false">Red Sea</option>
+            <option number="3" correct="false">Baltic Sea</option>
+        </question>
+
+        <question>
+            <text>What was the first video game to feature a scrolling background?</text>
+            <option number="0" correct="false">Pac-Man</option>
+            <option number="1" correct="true">Space Invaders</option>
+            <option number="2" correct="false">Donkey Kong</option>
+            <option number="3" correct="false">Asteroids</option>
+        </question>
+
+        <question>
+            <text>What year did the Berlin Wall fall?</text>
+            <option number="0" correct="false">1980</option>
+            <option number="1" correct="true">1989</option>
+            <option number="2" correct="false">1991</option>
+            <option number="3" correct="false">1987</option>
+        </question>
+
+        <question>
+            <text>Who was the first woman to win a Nobel Prize?</text>
+            <option number="0" correct="true">Marie Curie</option>
+            <option number="1" correct="false">Rosalind Franklin</option>
+            <option number="2" correct="false">Dorothy Crowfoot Hodgkin</option>
+            <option number="3" correct="false">Ada Lovelace</option>
+        </question>
+
+        <question>
+            <text>What is the largest city in the world by population?</text>
+            <option number="0" correct="false">London</option>
+            <option number="1" correct="true">Tokyo</option>
+            <option number="2" correct="false">New York City</option>
+            <option number="3" correct="false">Shanghai</option>
+        </question>
+
+        <question>
+            <text>What is the largest country in the world by land area?</text>
+            <option number="0" correct="true">Russia</option>
+            <option number="1" correct="false">Canada</option>
+            <option number="2" correct="false">United States</option>
+            <option number="3" correct="false">China</option>
+        </question>
+
+        <question>
+            <text>Which fruit is known as the "king of fruits"?</text>
+            <option number="0" correct="false">Apple</option>
+            <option number="1" correct="false">Mango</option>
+            <option number="2" correct="true">Durian</option>
+            <option number="3" correct="false">Banana</option>
+        </question>
+
+        <question>
+            <text>Which planet is closest to the Sun?</text>
+            <option number="0" correct="true">Mercury</option>
+            <option number="1" correct="false">Venus</option>
+            <option number="2" correct="false">Earth</option>
+            <option number="3" correct="false">Mars</option>
+        </question>
+
+        <question>
+            <text>What is the smallest unit of life?</text>
+            <option number="0" correct="true">Cell</option>
+            <option number="1" correct="false">Atom</option>
+            <option number="2" correct="false">Molecule</option>
+            <option number="3" correct="false">Organism</option>
+        </question>
+
+        <question>
+            <text>Which animal is known for its long neck?</text>
+            <option number="0" correct="true">Giraffe</option>
+            <option number="1" correct="false">Elephant</option>
+            <option number="2" correct="false">Kangaroo</option>
+            <option number="3" correct="false">Lion</option>
+        </question>
+
+        <question>
+            <text>Who was the first president of the United States?</text>
+            <option number="0" correct="true">George Washington</option>
+            <option number="1" correct="false">Thomas Jefferson</option>
+            <option number="2" correct="false">Abraham Lincoln</option>
+            <option number="3" correct="false">John Adams</option>
+        </question>
+
+        <question>
+            <text>Which country is the world's largest producer of coffee?</text>
+            <option number="0" correct="false">Vietnam</option>
+            <option number="1" correct="true">Brazil</option>
+            <option number="2" correct="false">Colombia</option>
+            <option number="3" correct="false">Ethiopia</option>
+        </question>
+
+        <question>
+            <text>What is the process by which plants make their food?</text>
+            <option number="0" correct="true">Photosynthesis</option>
+            <option number="1" correct="false">Respiration</option>
+            <option number="2" correct="false">Transpiration</option>
+            <option number="3" correct="false">Pollination</option>
+        </question>
+
+        <question>
+            <text>Which famous tower leans to one side?</text>
+            <option number="0" correct="true">The Leaning Tower of Pisa</option>
+            <option number="1" correct="false">The Eiffel Tower</option>
+            <option number="2" correct="false">The CN Tower</option>
+            <option number="3" correct="false">The Burj Khalifa</option>
+        </question>
+
+        <question>
+            <text>Which country is the largest producer of tea?</text>
+            <option number="0" correct="false">India</option>
+            <option number="1" correct="true">China</option>
+            <option number="2" correct="false">Sri Lanka</option>
+            <option number="3" correct="false">Kenya</option>
+        </question>
+
+        <question>
+            <text>What is the name of the longest river in Africa?</text>
+            <option number="0" correct="false">Congo River</option>
+            <option number="1" correct="true">Nile River</option>
+            <option number="2" correct="false">Zambezi River</option>
+            <option number="3" correct="false">Orange River</option>
+        </question>
+
+        <question>
+            <text>Which famous wizarding world character has the lightning scar?</text>
+            <option number="0" correct="true">Harry Potter</option>
+            <option number="1" correct="false">Hermione Granger</option>
+            <option number="2" correct="false">Ron Weasley</option>
+            <option number="3" correct="false">Albus Dumbledore</option>
+        </question>
+
+        <question>
+            <text>Which element is most abundant in the Earth's crust?</text>
+            <option number="0" correct="true">Oxygen</option>
+            <option number="1" correct="false">Silicon</option>
+            <option number="2" correct="false">Aluminum</option>
+            <option number="3" correct="false">Iron</option>
+        </question>
+
+        <question>
+            <text>What is the most famous prehistoric animal?</text>
+            <option number="0" correct="true">Tyrannosaurus Rex</option>
+            <option number="1" correct="false">Stegosaurus</option>
+            <option number="2" correct="false">Triceratops</option>
+            <option number="3" correct="false">Pterodactyl</option>
+        </question>
+
+        <question>
+            <text>What is the currency used in the United Kingdom?</text>
+            <option number="0" correct="false">Euro</option>
+            <option number="1" correct="true">Pound Sterling</option>
+            <option number="2" correct="false">Dollar</option>
+            <option number="3" correct="false">Franc</option>
+        </question>
+
+        <question>
+            <text>What is the main ingredient in a traditional Italian pizza?</text>
+            <option number="0" correct="false">Chicken</option>
+            <option number="1" correct="true">Tomato</option>
+            <option number="2" correct="false">Cheese</option>
+            <option number="3" correct="false">Olives</option>
+        </question>
+
+        <question>
+            <text>Which is the largest island in the Mediterranean Sea?</text>
+            <option number="0" correct="true">Sicily</option>
+            <option number="1" correct="false">Corsica</option>
+            <option number="2" correct="false">Crete</option>
+            <option number="3" correct="false">Cyprus</option>
+        </question>
+
+        <question>
+            <text>Which famous battle took place in 1066?</text>
+            <option number="0" correct="false">Battle of Waterloo</option>
+            <option number="1" correct="true">Battle of Hastings</option>
+            <option number="2" correct="false">Battle of Agincourt</option>
+            <option number="3" correct="false">Battle of Gettysburg</option>
+        </question>
+
+        <question>
+            <text>Which country was the first to reach the moon?</text>
+            <option number="0" correct="true">United States</option>
+            <option number="1" correct="false">Soviet Union</option>
+            <option number="2" correct="false">China</option>
+            <option number="3" correct="false">India</option>
+        </question>
+
+        <question>
+            <text>What is the fastest land animal?</text>
+            <option number="0" correct="false">Lion</option>
+            <option number="1" correct="true">Cheetah</option>
+            <option number="2" correct="false">Elephant</option>
+            <option number="3" correct="false">Giraffe</option>
+        </question>
+
+        <question>
+            <text>Which ocean is the largest in the world?</text>
+            <option number="0" correct="false">Atlantic Ocean</option>
+            <option number="1" correct="false">Indian Ocean</option>
+            <option number="2" correct="true">Pacific Ocean</option>
+            <option number="3" correct="false">Arctic Ocean</option>
+        </question>
+
+        <question>
+            <text>Which war was fought between the North and South regions of the United States?</text>
+            <option number="0" correct="true">American Civil War</option>
+            <option number="1" correct="false">World War I</option>
+            <option number="2" correct="false">World War II</option>
+            <option number="3" correct="false">Vietnam War</option>
+        </question>
+
+        <question>
+            <text>Which U.S. state is known as the "Sunshine State"?</text>
+            <option number="0" correct="false">California</option>
+            <option number="1" correct="true">Florida</option>
+            <option number="2" correct="false">Texas</option>
+            <option number="3" correct="false">Arizona</option>
+        </question>
+
+        <question>
+            <text>Which instrument is used to measure temperature?</text>
+            <option number="0" correct="false">Barometer</option>
+            <option number="1" correct="true">Thermometer</option>
+            <option number="2" correct="false">Hygrometer</option>
+            <option number="3" correct="false">Anemometer</option>
+        </question>
+
+        <question>
+            <text>What is the capital city of Australia?</text>
+            <option number="0" correct="false">Sydney</option>
+            <option number="1" correct="true">Canberra</option>
+            <option number="2" correct="false">Melbourne</option>
+            <option number="3" correct="false">Brisbane</option>
+        </question>
+    </questions>
