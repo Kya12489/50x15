@@ -100,6 +100,7 @@ public class MainActivity extends AppCompatActivity {
         switch (numeroJoker){
             case 1 :
                 disableButton(joker50Btn,getDrawable(R.drawable._0_50_used));
+                joker50_50();
                 break;
 
             case 2:
@@ -135,7 +136,7 @@ public class MainActivity extends AppCompatActivity {
      * @param btn bouton a désactiver
      */
     protected void disableButton(Button btn){
-
+        btn.setEnabled(false);
     }
 
     /**
@@ -158,19 +159,33 @@ public class MainActivity extends AppCompatActivity {
     protected void update(Question question){
         questionTw.setText(question.getText());
 
+        reponse1Btn.setEnabled(true);
+        reponse2Btn.setEnabled(true);
+        reponse3Btn.setEnabled(true);
+        reponse4Btn.setEnabled(true);
+
         reponse1Btn.setText(question.getOption(0));
         reponse2Btn.setText(question.getOption(1));
         reponse3Btn.setText(question.getOption(2));
         reponse4Btn.setText(question.getOption(3));
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     protected void startGame(){
         numQuestions = 0;
+        joker_used = 0;
         questions = parseIntoQuestionList(R.xml.questions);
         if (questions.isEmpty()) {
             return;
         }
 
+        joker50Btn.setImageDrawable(getDrawable(R.drawable._0_50));
+        jokerAudienceBtn.setImageDrawable(getDrawable(R.drawable.ask_the_audience));
+        jokerPhoneBtn.setImageDrawable(getDrawable(R.drawable.phone_a_friend));
+
+        joker50Btn.setEnabled(true);
+        jokerAudienceBtn.setEnabled(true);
+        jokerPhoneBtn.setEnabled(true);
         questions.remove(nextQuestion(questions));
     }
 
@@ -241,6 +256,43 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    protected void joker50_50(){
+        List<Integer> invalidOptions = new ArrayList<Integer>() ;
+        for (int i=0;i<4;i++){
+            Log.d("invalide ?",String.valueOf(currentQuestion.isCorrect(i)));
+
+            if (!currentQuestion.isCorrect(i)){
+                invalidOptions.add(i);
+            }
+        }
+
+        for (int i=0;i<2;i++){
+            int randomOptionIndex = (int) (Math.random() * invalidOptions.size());
+            Log.d("table",String.valueOf(invalidOptions));
+            switch (invalidOptions.get(randomOptionIndex)){
+                case 0:
+                    disableButton(reponse1Btn);
+                    reponse1Btn.setText("");
+                    break;
+                case 1:
+                    disableButton(reponse2Btn);
+                    reponse2Btn.setText("");
+                    break;
+                case 2:
+                    disableButton(reponse3Btn);
+                    reponse3Btn.setText("");
+                    break;
+                case 3:
+                    disableButton(reponse4Btn);
+                    reponse4Btn.setText("");
+                    break;
+                default:
+                    break;
+            }
+            invalidOptions.remove(randomOptionIndex);
+            Log.d("table",String.valueOf(invalidOptions));
+        }
+    }
     protected int nextQuestion(List<Question> questionsList){
 
         int randomQuestions = (int) (Math.random() * questionsList.size());
@@ -275,28 +327,28 @@ public class MainActivity extends AppCompatActivity {
         reponse1Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                answerBtnPressed(1);
+                answerBtnPressed(0);
             }
         });
 
         reponse2Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                answerBtnPressed(2);
+                answerBtnPressed(1);
             }
         });
 
         reponse3Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                answerBtnPressed(3);
+                answerBtnPressed(2);
             }
         });
 
         reponse4Btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                answerBtnPressed(4);
+                answerBtnPressed(3);
             }
         });
 
