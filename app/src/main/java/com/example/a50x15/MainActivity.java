@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.res.XmlResourceParser;
+import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.media.metrics.Event;
 import android.os.Bundle;
@@ -22,6 +24,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.androidplot.pie.PieChart;
+import com.androidplot.pie.PieRenderer;
+import com.androidplot.pie.Segment;
+import com.androidplot.pie.SegmentFormatter;
+import com.androidplot.util.PixelUtils;
 
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
@@ -97,7 +105,6 @@ public class MainActivity extends AppCompatActivity {
      */
     @SuppressLint("UseCompatLoadingForDrawables")
     protected void useJoker(int numeroJoker){
-        Log.d("joker",String.valueOf(joker_used));
         switch (numeroJoker){
             case 1 :
                 disableButton(joker50Btn,getDrawable(R.drawable._0_50_used));
@@ -111,6 +118,7 @@ public class MainActivity extends AppCompatActivity {
 
             case 4:
                 disableButton(jokerAudienceBtn,getDrawable(R.drawable.ask_the_audience_used));
+                jokerAudience();
                 break;
 
             default:
@@ -242,8 +250,11 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    /**
+     * Verifie si la reponse position est correcte et applique les resultat en fonction
+     * @param position
+     */
     protected  void answerBtnPressed(int position){
-        Log.d("correct ?",String.valueOf(currentQuestion.isCorrect(position)));
         if(numQuestions>=15 && currentQuestion.isCorrect(position)){
             win();
         }else {
@@ -258,10 +269,12 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Fonction permettant d'afficher le resultat du joker 50:50 avec une AlertDialog
+     */
     protected void joker50_50(){
         List<Integer> invalidOptions = new ArrayList<Integer>() ;
         for (int i=0;i<4;i++){
-            Log.d("invalide ?",String.valueOf(currentQuestion.isCorrect(i)));
 
             if (!currentQuestion.isCorrect(i)){
                 invalidOptions.add(i);
@@ -270,7 +283,6 @@ public class MainActivity extends AppCompatActivity {
 
         for (int i=0;i<2;i++){
             int randomOptionIndex = (int) (Math.random() * invalidOptions.size());
-            Log.d("table",String.valueOf(invalidOptions));
             switch (invalidOptions.get(randomOptionIndex)){
                 case 0:
                     disableButton(reponse1Btn);
@@ -292,9 +304,11 @@ public class MainActivity extends AppCompatActivity {
                     break;
             }
             invalidOptions.remove(randomOptionIndex);
-            Log.d("table",String.valueOf(invalidOptions));
         }
     }
+    /**
+     * Fonction permettant d'afficher le resultat du joker Call a friend avec une AlertDialog
+     */
     protected void jokerPhoneCall(){
         List<Integer> optionValues = new ArrayList<>();
         int  correctPosition = -1;
@@ -336,6 +350,100 @@ public class MainActivity extends AppCompatActivity {
         });
         phoneCallAlert.create().show();
     }
+
+    /**
+     * Renvoi true si le boutton correspondant a la position de l'option est Activer, false sinon
+     * @param positionOption
+     * @return
+     */
+    protected boolean optionEnabled(int positionOption){
+        if(positionOption==0){
+            return reponse1Btn.isEnabled();
+        }else if(positionOption==1){
+            return reponse2Btn.isEnabled();
+        }else if(positionOption==2){
+            return reponse3Btn.isEnabled();
+        }
+        else if(positionOption==3){
+            return reponse4Btn.isEnabled();
+        }
+        return false;
+    }
+    /**
+     * Fonction permettant d'afficher le resultat du joker Audience avec une AlertDialog
+     */
+    protected void jokerAudience(){
+        List<Integer> optionValues = new ArrayList<>();
+        List<Integer> enabledOptions= new ArrayList<>();
+        int unitDistribue = 0;
+
+        for (int i = 0; i < 4; i++) {
+            if (optionEnabled(i)) {
+                enabledOptions.add(i);
+                if (currentQuestion.isCorrect(i)) {
+                    optionValues.add(20);
+                    unitDistribue += 20;
+                } else {
+                    optionValues.add(10);
+                    unitDistribue += 10;
+                }
+            }
+        }
+
+        if (optionValues.isEmpty()) {
+            return;
+        }
+
+        while (unitDistribue < 100) {
+            int randomIndex = (int) (Math.random() * optionValues.size());
+            optionValues.set(randomIndex, optionValues.get(randomIndex) + 10);
+            unitDistribue += 10;
+        }
+        PieChart audienceStats = new PieChart(this, "Audience");
+        audienceStats.getBackgroundPaint().setColor(Color.TRANSPARENT);
+        audienceStats.getTitle().setVisible(false);
+
+        int[] colors = {
+                Color.parseColor("#AAAAAA"),
+                Color.parseColor("#00FF00"),
+                Color.parseColor("#0000FF"),
+                Color.parseColor("#FF0000")
+        };
+
+        for (int j = 0; j < optionValues.size(); j++) {
+            int optionIndex = enabledOptions.get(j);
+            int percent = optionValues.get(j);
+
+            Segment segment = new Segment("Option " + (optionIndex + 1) , percent);
+            SegmentFormatter formatter = new SegmentFormatter(colors[optionIndex], Color.BLACK);
+            formatter.getLabelPaint().setColor(Color.BLACK);
+            formatter.getLabelPaint().setTextSize(PixelUtils.spToPix(14));
+
+            audienceStats.addSegment(segment, formatter);
+        }
+
+        PieRenderer renderer = audienceStats.getRenderer(PieRenderer.class);
+        if (renderer != null) {
+            renderer.setDonutSize(0.5f, PieRenderer.DonutMode.PERCENT);
+        }
+
+        AlertDialog.Builder audienceDialog = new AlertDialog.Builder(this);
+        audienceDialog.setTitle("Joker Audience");
+        audienceDialog.setView(audienceStats);
+        audienceDialog.setPositiveButton("Close", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.cancel();
+            }
+        });
+        audienceDialog.create().show();
+    }
+
+    /**
+     * Renvoi une question aléatoire provenant de la questionsList
+     * @param questionsList liste de question
+     * @return
+     */
     protected int nextQuestion(List<Question> questionsList){
 
         int randomQuestions = (int) (Math.random() * questionsList.size());
@@ -424,8 +532,4 @@ public class MainActivity extends AppCompatActivity {
 
         startGame();
     }
-
-
-
-
 }
