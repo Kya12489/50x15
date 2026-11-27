@@ -1,6 +1,7 @@
 package com.example.a50x15;
 
 import android.annotation.SuppressLint;
+import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.res.XmlResourceParser;
 import android.graphics.drawable.Drawable;
@@ -105,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
 
             case 2:
                 disableButton(jokerPhoneBtn,getDrawable(R.drawable.phone_a_friend_used));
+                jokerPhoneCall();
                 break;
 
             case 4:
@@ -292,6 +294,47 @@ public class MainActivity extends AppCompatActivity {
             invalidOptions.remove(randomOptionIndex);
             Log.d("table",String.valueOf(invalidOptions));
         }
+    }
+    protected void jokerPhoneCall(){
+        List<Integer> optionValues = new ArrayList<>();
+        int  correctPosition = -1;
+        int unitDistribue = 0;
+        for (int i=0;i<4;i++){
+            if (currentQuestion.isCorrect(i)){
+                optionValues.add(30);
+                unitDistribue+=30;
+                correctPosition = i;
+            }else{
+                optionValues.add(10);
+                unitDistribue+=10;
+            }
+        }
+
+        while (unitDistribue<100){
+            int randomIndex = (int) (Math.random() * optionValues.size());
+            optionValues.set(randomIndex, optionValues.get(randomIndex) + 10);
+            unitDistribue += 10;
+        }
+
+        AlertDialog.Builder phoneCallAlert = new AlertDialog.Builder(this);
+        phoneCallAlert.setTitle("Joker Phone Call");
+        if (optionValues.get(correctPosition)>=80){
+            phoneCallAlert.setMessage("Je suis sur que la bonne réponse est "+correctPosition+1);
+        }else if(optionValues.get(correctPosition)>=50){
+            phoneCallAlert.setMessage("Je pense, mais je ne suis pas sur que la réponse soit  "+correctPosition+1);
+        }else if (optionValues.get(correctPosition)>=30){
+            phoneCallAlert.setMessage("La réponse "+(correctPosition+1)+" me semble correct");
+        }else{
+            phoneCallAlert.setMessage("Je pense que je vais reprendre l'école");
+        }
+
+        phoneCallAlert.setPositiveButton("Close", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.cancel();
+            }
+        });
+        phoneCallAlert.create().show();
     }
     protected int nextQuestion(List<Question> questionsList){
 
