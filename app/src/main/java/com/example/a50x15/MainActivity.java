@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
      * Genere une liste de question et l'implement dans questionList
      * @param documentId nombre de question a mettre dans la liste
      */
-    protected List<Question> parseIntoQuestionList(int documentId){
+    protected List<Question> parse(int documentId){
         List<Question> toReturn = new ArrayList<Question>();
         Question currentElement = null;
 
@@ -166,6 +166,10 @@ public class MainActivity extends AppCompatActivity {
         disableButton(btn);
     }
 
+    /**
+     * Met a jour l'affiche pour que la question et les options soit visible
+     * @param question question à afficher
+     */
     protected void update(Question question){
         questionTw.setText(question.getText());
 
@@ -180,11 +184,14 @@ public class MainActivity extends AppCompatActivity {
         reponse4Btn.setText(question.getOption(3));
     }
 
+    /**
+     * Demarre le jeu en mettant toute les donner a 0
+     */
     @SuppressLint("UseCompatLoadingForDrawables")
     protected void startGame(){
         numQuestions = 0;
         joker_used = 0;
-        questions = parseIntoQuestionList(R.xml.questions);
+        questions = parse(R.xml.questions);
         if (questions.isEmpty()) {
             return;
         }
@@ -199,6 +206,10 @@ public class MainActivity extends AppCompatActivity {
         questions.remove(nextQuestion(questions));
     }
 
+    /**
+     * Affiche un alert dialog de chargement pour passer a la prochaine question
+     * @return alertdialog a afficher
+     */
     protected AlertDialog loadingQuestion(){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder
@@ -207,6 +218,10 @@ public class MainActivity extends AppCompatActivity {
 
         return builder.create();
     }
+
+    /**
+     * affiche un alert dialog qui indique au joueur qu'il a gagner les millions et demande s'il souahite rejouer ou quitté
+     */
     protected  void win(){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder
@@ -228,6 +243,10 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog dialog = builder.create();
         dialog.show();
     }
+
+    /**
+     * Affiche un alertdialog indiquant que le joueur a perdu et propose de recomencer ou de quitté
+     */
     protected void lost(){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder
