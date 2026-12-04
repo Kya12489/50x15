@@ -215,7 +215,7 @@ public class MainActivity extends AppCompatActivity {
         builder
                 .setTitle("The answer was correct")
                 .setMessage("Loading the question n°"+numQuestions);
-
+        builder.setCancelable(false);
         return builder.create();
     }
 
@@ -240,6 +240,7 @@ public class MainActivity extends AppCompatActivity {
                         startGame();
                     }
                 });
+        builder.setCancelable(false);
         AlertDialog dialog = builder.create();
         dialog.show();
     }
@@ -265,6 +266,7 @@ public class MainActivity extends AppCompatActivity {
                         startGame();
                     }
                 });
+        builder.setCancelable(false);
         AlertDialog dialog = builder.create();
         dialog.show();
     }
@@ -367,6 +369,7 @@ public class MainActivity extends AppCompatActivity {
                 dialog.cancel();
             }
         });
+        phoneCallAlert.setCancelable(false);
         phoneCallAlert.create().show();
     }
 
@@ -455,6 +458,7 @@ public class MainActivity extends AppCompatActivity {
                 dialog.cancel();
             }
         });
+        audienceDialog.setCancelable(false);
         audienceDialog.create().show();
     }
 
