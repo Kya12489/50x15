@@ -354,9 +354,9 @@ public class MainActivity extends AppCompatActivity {
         AlertDialog.Builder phoneCallAlert = new AlertDialog.Builder(this);
         phoneCallAlert.setTitle("Joker Phone Call");
         if (optionValues.get(correctPosition)>=80){
-            phoneCallAlert.setMessage("Je suis sur que la bonne réponse est "+correctPosition+1);
+            phoneCallAlert.setMessage("Je suis sur que la bonne réponse est "+(correctPosition+1));
         }else if(optionValues.get(correctPosition)>=50){
-            phoneCallAlert.setMessage("Je pense, mais je ne suis pas sur que la réponse soit  "+correctPosition+1);
+            phoneCallAlert.setMessage("Je pense, mais je ne suis pas sur que la réponse soit  "+(correctPosition+1));
         }else if (optionValues.get(correctPosition)>=30){
             phoneCallAlert.setMessage("La réponse "+(correctPosition+1)+" me semble correct");
         }else{
